@@ -1,0 +1,76 @@
+{
+  "brand": "{{SHOP}} Returns Assistant",
+  "networks": [
+    {
+      "name": "{{NETWORK}}",
+      "front_man": "returns_clerk",
+      "hocon": "./{{NETWORK}}.network.json",
+      "description": "Ask whether an item can be returned to {{SHOP}}, and on what terms.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "{{QUERY_ONE}}",
+        "{{QUERY_TWO}}",
+        "What is the return window for each category?",
+        "Can you refund my last order to my card?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "{{NETWORK}}",
+    "front_man": "returns_clerk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "{{COLOR}}"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "{{NETWORK}}",
+        "front_man": "returns_clerk",
+        "aliases": [
+          "{{NETWORK}}",
+          "returns_clerk"
+        ],
+        "url": "{{NETWORK}}"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "check_return"
+    ]
+  }
+}

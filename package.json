@@ -1,0 +1,11 @@
+{
+  "name": "return-policy-kit",
+  "version": "0.1.0",
+  "description": "Turn one return policy file into a returns agent any open agentic website can ask.",
+  "type": "module",
+  "private": true,
+  "bin": { "return-policy-kit": "bin/cli.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test \"tests/*.test.mjs\"" },
+  "dependencies": { "yaml": "^2.9.1" }
+}

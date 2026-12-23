@@ -1,0 +1,49 @@
+# Northgate Outfitters: an invented outdoor shop for the Refund Desk demo.
+id: northgate
+shop: Northgate Outfitters
+demo: true
+color: "#1f4d3a"
+window_starts: delivery          # delivery or order
+refund_to: original_payment      # original_payment or store_credit
+postage_paid_by: shopper         # shopper or shop
+
+defects:
+  window_days: 60
+  postage_paid_by: shop
+
+# What happens to an opened or worn item, unless its category says otherwise.
+conditions:
+  worn: { outcome: none, reason: Worn items cannot be returned. }
+
+categories:
+  apparel:
+    label: Apparel
+    window_days: 30
+    note: Tags attached, unwashed, unworn.
+    conditions:
+      opened: { outcome: none, reason: Opened or used apparel and footwear cannot be returned. }
+  footwear:
+    label: Footwear
+    window_days: 30
+    note: Unworn, in the original box. Indoor try-on only.
+    conditions:
+      opened: { outcome: none, reason: Opened or used apparel and footwear cannot be returned. }
+      worn: { outcome: exchange_only, within_days: 7, reason: "Footwear worn outdoors within 7 days can be exchanged, not refunded." }
+  electronics:
+    label: Electronics
+    window_days: 15
+    note: Sealed gets a full refund. Opened carries a 15 percent restocking fee and is refunded as store credit.
+    conditions:
+      opened: { outcome: refund_with_fee, fee_percent: 15, refund_to: store_credit, reason: Opened electronics are refunded minus a 15 percent restocking fee. }
+  outdoor_gear: { label: Outdoor gear, window_days: 45, note: "Unused, with all parts." }
+  sale_items: { label: Sale items, window_days: 0, note: Final sale. Only defective items are covered. }
+  gift_cards: { label: Gift cards, never_returnable: true, note: Never returnable. }
+
+# Answers the shop expects. The build stops if the policy gives different ones.
+examples:
+  - { category: apparel, days: 30, condition: unused, expect: { outcome: full_refund, days_left: 0, postage_paid_by: shopper } }
+  - { category: apparel, days: 31, condition: unused, expect: { eligible: false } }
+  - { category: electronics, days: 10, condition: opened, expect: { outcome: refund_with_fee, fee_percent: 15, refund_to: store_credit } }
+  - { category: footwear, days: 8, condition: worn, expect: { eligible: false } }
+  - { category: sale_items, days: 50, condition: defective, expect: { outcome: full_refund, postage_paid_by: shop } }
+  - { category: gift_cards, days: 1, condition: defective, expect: { eligible: false } }

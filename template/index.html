@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Returns | {{SHOP}}</title>
+<meta name="description" content="Return rules of {{SHOP}}, with an assistant any other agentic site can ask.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><strong>{{SHOP}}</strong><span class="tag">{{TAG}}</span></div></header>
+<main class="wrap">
+<h1>Returns</h1>
+<p class="lead">Return an item inside its window and in the condition below.</p>
+<table class="policy">
+<thead><tr><th>Category</th><th>Window</th><th>Terms</th></tr></thead>
+<tbody id="policy-rows"></tbody>
+</table>
+<p id="terms"></p>
+<h2>Check one item</h2>
+<form id="check-form" class="check">
+<label>Category<select name="category"></select></label>
+<label>Days since {{SINCE}}<input name="days" type="number" min="0" max="3650" value="10" required></label>
+<label>Condition<select name="condition"><option>unused</option><option>opened</option><option>worn</option><option>defective</option></select></label>
+<button type="submit">Check</button>
+</form>
+<p id="check-result" role="status"></p>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask {{SHOP}}</h2>
+  <p>Tell it the category, the days since {{SINCE}} and the condition, and it checks the rules above for you.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap small">Open agentic website. Network: <code>{{NETWORK}}</code>. Other agentic sites may ask it return questions from their own visitor's browser, after that visitor agrees.</footer>
+</body>
+</html>

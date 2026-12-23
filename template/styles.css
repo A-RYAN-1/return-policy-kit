@@ -1,0 +1,10 @@
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1f2328;background:#f7f5f0}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}.top{background:{{COLOR}};color:#fff;padding:14px 0}.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:13px;opacity:.85}h1{font-size:32px;margin:24px 0 4px}h2{margin-top:32px}.lead{color:#59636e;margin-top:0}
+.policy{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d0d7de;border-radius:8px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e5e1d8;vertical-align:top}th{background:#efece4}
+.check{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px}
+.check label{display:flex;flex-direction:column;font-size:14px;gap:4px;flex:1 1 160px}.check input,.check select{min-height:44px;font:inherit;padding:6px 8px;border:1px solid #b6b1a4;border-radius:6px}
+.check button{min-height:44px;padding:0 24px;background:{{COLOR}};color:#fff;border:0;border-radius:6px;font:inherit;cursor:pointer}
+#check-result{min-height:1.5em;font-weight:600}.small{font-size:13px;color:#59636e;padding-top:24px;padding-bottom:32px}
+@media(max-width:600px){h1{font-size:26px}.policy,.policy thead,.policy tbody{display:block}.policy tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #e5e1d8}.policy th,.policy td{border:0}.policy td:nth-child(1){font-weight:600}.policy th:nth-child(3){display:none}.policy td:nth-child(3){grid-column:1/-1;padding-top:0;color:#59636e}.policy td:nth-child(3):empty{display:none}}
+#terms{max-width:60ch}
