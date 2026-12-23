@@ -2,7 +2,7 @@
 
 Write your shop's return policy in one file. Get a returns agent that any open agentic website can ask, in the shopper's own browser, without learning who is asking.
 
-**Live, both built by this kit from the files in `examples/`:** [Northgate Outfitters](https://northgate-returns.a-ryan-1.workers.dev) and [Alder & Pine](https://alder-pine-returns.a-ryan-1.workers.dev). Both shops are invented. [Refund Desk](https://refund-desk.a-ryan-1.workers.dev) is a site that asks Northgate.
+**Live, both built by this kit from the files in `examples/`:** [Northgate Outfitters](https://northgate-returns.a-ryan-1.workers.dev) and [Alder & Pine](https://alder-pine-returns.a-ryan-1.workers.dev). Both shops are invented. [Refund Desk](https://refund-desk.a-ryan-1.workers.dev) is a site that asks both.
 
 ![The returns page the kit builds for Alder & Pine: the policy table and one checked item](docs/alder-pine.png)
 
