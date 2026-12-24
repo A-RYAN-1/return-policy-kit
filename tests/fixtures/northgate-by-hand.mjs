@@ -55,7 +55,7 @@ export class SiteData {
     if (left < 0) return out(false, "none", `The ${cat.windowDays}-day return window for ${cat.label.toLowerCase()} ended ${-left} day(s) ago.`, 0, 0);
     if (condition === "worn") {
       return category === "footwear" && days <= 7
-        ? out(true, "exchange_only", "Footwear worn outdoors within 7 days can be exchanged, not refunded.", 0, left)
+        ? out(true, "exchange_only", "Footwear worn outdoors within 7 days can be exchanged, not refunded.", 0, 7 - days)
         : out(false, "none", "Worn items cannot be returned.", 0, left);
     }
     if (condition === "opened") {

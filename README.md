@@ -38,7 +38,7 @@ examples:                      # answers you expect; the build stops if the poli
 ```
 
 - `window_days: 0` means final sale: only defective items go back. `never_returnable: true` covers those too.
-- An outcome is `full_refund`, `refund_with_fee`, `exchange_only` or `none`. `within_days` limits a rule to the first days, as for worn footwear in `examples/northgate.yml`.
+- An outcome is `full_refund`, `refund_with_fee`, `exchange_only` or `none`. `within_days` limits a rule to the first days, as for worn footwear in `examples/northgate.yml`; `days_left` then counts to the end of those days.
 - A rule in a category beats the shop-wide `conditions`, which beat the shop-wide `refund_to` and `postage_paid_by`.
 
 ## What it builds
@@ -65,4 +65,4 @@ The policy text goes into the agents' instructions, so quotes, braces, tags and 
 
 `vendor/agentify-website/` is the official browser runtime and build script from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), Apache-2.0, unchanged (`vendor/UPSTREAM-LICENSE-Apache-2.0.txt`).
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
