@@ -1,0 +1,27 @@
+# Your shop's return policy. Change every line to your own rules, then run: check, ask, build.
+id: my-shop                      # short name, used in the address of your agent
+shop: My Shop                    # the name shoppers see
+window_starts: delivery          # delivery or order
+refund_to: original_payment      # original_payment or store_credit
+postage_paid_by: shopper         # shopper or shop
+
+defects:                         # faulty items, for every category
+  window_days: 60
+  postage_paid_by: shop
+
+conditions:                      # opened or worn items, unless a category says otherwise
+  worn: { outcome: none, reason: Worn items cannot be returned. }
+
+categories:
+  clothing:
+    label: Clothing
+    window_days: 30
+    conditions:
+      opened: { outcome: refund_with_fee, fee_percent: 10, reason: Opened items are refunded minus a 10 percent fee. }
+  sale: { label: Sale items, window_days: 0, note: Final sale. Only faulty items are covered. }
+
+# At least 3 answers you expect. The build stops if your rules give different ones.
+examples:
+  - { category: clothing, days: 30, condition: unused, expect: { outcome: full_refund, days_left: 0 } }
+  - { category: clothing, days: 31, condition: unused, expect: { eligible: false } }
+  - { category: sale, days: 1, condition: unused, expect: { eligible: false } }
