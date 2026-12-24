@@ -31,7 +31,7 @@ export class ReturnRules {
     const own = cat.conditions?.[condition];
     const rule = own && days <= (own.within_days ?? Infinity) ? own : this.policy.conditions?.[condition];
     if (!rule) return this.answer(category, { outcome: "full_refund", reason: `Full refund within ${cat.window_days} days of ${this.since}.` }, left);
-    return this.answer(category, { ...rule, reason: rule.reason || ReturnRules.reason(rule, condition, cat.label) }, left);
+    return this.answer(category, { ...rule, reason: rule.reason || ReturnRules.reason(rule, condition, cat.label) }, Math.min(left, (rule.within_days ?? Infinity) - days));
   }
 
   answer(category, rule, left) {

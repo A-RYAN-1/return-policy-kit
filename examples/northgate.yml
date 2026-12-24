@@ -44,6 +44,7 @@ examples:
   - { category: apparel, days: 30, condition: unused, expect: { outcome: full_refund, days_left: 0, postage_paid_by: shopper } }
   - { category: apparel, days: 31, condition: unused, expect: { eligible: false } }
   - { category: electronics, days: 10, condition: opened, expect: { outcome: refund_with_fee, fee_percent: 15, refund_to: store_credit } }
+  - { category: footwear, days: 5, condition: worn, expect: { outcome: exchange_only, days_left: 2 } }
   - { category: footwear, days: 8, condition: worn, expect: { eligible: false } }
   - { category: sale_items, days: 50, condition: defective, expect: { outcome: full_refund, postage_paid_by: shop } }
   - { category: gift_cards, days: 1, condition: defective, expect: { eligible: false } }
