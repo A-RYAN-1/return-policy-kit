@@ -4,6 +4,7 @@
   "description": "Turn one return policy file into a returns agent any open agentic website can ask.",
   "type": "module",
   "private": true,
+  "license": "Apache-2.0",
   "bin": { "return-policy-kit": "bin/cli.mjs" },
   "engines": { "node": ">=22" },
   "scripts": { "test": "node --test \"tests/*.test.mjs\"" },

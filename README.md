@@ -94,4 +94,8 @@ The policy text goes into the agents' instructions, so quotes, braces, tags and 
 
 `vendor/agentify-website/` is the official browser runtime and build script from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), Apache-2.0, unchanged (`vendor/UPSTREAM-LICENSE-Apache-2.0.txt`).
 
-Last updated: 2026-12-24
+## License
+
+[Apache-2.0](LICENSE). The official runtime in `vendor/` is also Apache-2.0 and belongs to its authors.
+
+Last updated: 2026-12-25
